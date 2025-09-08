@@ -2,6 +2,23 @@ const axios = require("axios");
 const cheerio = require("cheerio");
 
 module.exports = async (req, res) => {
+  // CORS headers
+  const origin = req.headers.origin;
+  const allowedOrigins = new Set([
+    "http://localhost:5173",
+    "https://vidsrc-no-ads-script.vercel.app"
+  ]);
+  if (origin && allowedOrigins.has(origin)) {
+    res.setHeader("Access-Control-Allow-Origin", origin);
+  }
+  res.setHeader("Access-Control-Allow-Methods", "GET,OPTIONS");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+
+  // Preflight
+  if (req.method === "OPTIONS") {
+    return res.status(204).end();
+  }
+
   const { url } = req.query;
 
   if (!url || !url.startsWith("https://vidsrc.in/embed/")) {
