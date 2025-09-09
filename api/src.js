@@ -6,7 +6,8 @@ module.exports = async (req, res) => {
   const origin = req.headers.origin;
   const allowedOrigins = new Set([
     "http://localhost:5173",
-    "https://vidsrc-no-ads-script.vercel.app"
+    "https://vidsrc-no-ads-script.vercel.app",
+    "https://streamio-nu.vercel.app/"
   ]);
   if (origin && allowedOrigins.has(origin)) {
     res.setHeader("Access-Control-Allow-Origin", origin);
